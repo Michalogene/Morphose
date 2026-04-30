@@ -15,6 +15,21 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Morphose | Agence de refonte web premium",
   description: "Transformation radicale de votre présence en ligne. Design moderne, performances optimales et SEO sur mesure.",
+  keywords: ["refonte site web", "agence web premium", "optimisation SEO", "Next.js", "Framer Motion", "web design"],
+  authors: [{ name: "Morphose" }],
+  openGraph: {
+    title: "Morphose | Agence de refonte web premium",
+    description: "Transformation radicale de votre présence en ligne. Design moderne, performances optimales et SEO sur mesure.",
+    url: "https://morphose.fr",
+    siteName: "Morphose",
+    locale: "fr_FR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Morphose | Agence de refonte web premium",
+    description: "Transformation radicale de votre présence en ligne. Design moderne, performances optimales et SEO sur mesure.",
+  },
 };
 
 export default function RootLayout({
