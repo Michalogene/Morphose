@@ -13,6 +13,14 @@ export const BeforeAfterSection = () => {
     setSliderPosition(percent);
   };
 
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const touch = e.touches[0];
+    const x = Math.max(0, Math.min(touch.clientX - rect.left, rect.width));
+    const percent = (x / rect.width) * 100;
+    setSliderPosition(percent);
+  };
+
   return (
     <section className="w-full py-32 px-4 md:px-8 bg-black relative">
       <div className="max-w-5xl mx-auto flex flex-col gap-16 text-center">
@@ -22,7 +30,11 @@ export const BeforeAfterSection = () => {
           </h2>
         </div>
         
-        <div className="relative w-full aspect-video rounded-3xl overflow-hidden bg-zinc-900 border border-zinc-800 cursor-ew-resize" onMouseMove={handleMouseMove}>
+        <div 
+          className="relative w-full aspect-video rounded-3xl overflow-hidden bg-zinc-900 border border-zinc-800 cursor-ew-resize touch-none" 
+          onMouseMove={handleMouseMove}
+          onTouchMove={handleTouchMove}
+        >
           {/* Avant */}
           <div className="absolute inset-0 p-8 flex flex-col bg-zinc-800">
              <div className="h-full border-4 border-dashed border-zinc-600 rounded-xl flex items-center justify-center bg-zinc-700/50">
